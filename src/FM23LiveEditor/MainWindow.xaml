@@ -1,0 +1,53 @@
+<Window x:Class="FM23LiveEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:FM23LiveEditor"
+        Title="FM23 Live Editor" Height="640" Width="980" WindowStartupLocation="CenterScreen">
+  <Grid Background="#0f1115">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <DockPanel Grid.Row="0" Margin="8">
+      <TextBlock Text="FM23 Live Editor — Memory Mode" Foreground="#E6E6E6" FontSize="18" FontWeight="SemiBold"/>
+      <DockPanel DockPanel.Dock="Right">
+        <Button Content="Attach" Margin="8,0,0,0" Padding="14,6" Click="Attach_Click"/>
+        <Button Content="Detach" Margin="8,0,0,0" Padding="14,6" Click="Detach_Click"/>
+      </DockPanel>
+    </DockPanel>
+    <Grid Grid.Row="1" Margin="12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="260"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" Background="#121520" Padding="12" Spacing="8">
+        <TextBlock Text="Status" Foreground="#C8D1E1" FontWeight="Bold"/>
+        <TextBlock x:Name="ProcessStatus" Text="Not attached" Foreground="#AAAAAA" Margin="0,0,0,12"/>
+        <Separator/>
+        <TextBlock Text="Quick Actions" Foreground="#C8D1E1" FontWeight="Bold"/>
+        <StackPanel Orientation="Horizontal" Margin="0,6">
+          <TextBlock Text="Target Club ID:" VerticalAlignment="Center" Foreground="#DCDCDC"/>
+          <TextBox x:Name="ClubIdBox" Width="100" Margin="8,0,0,0"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,6">
+          <TextBlock Text="New Balance (£):" VerticalAlignment="Center" Foreground="#DCDCDC"/>
+          <TextBox x:Name="BalanceBox" Width="140" Margin="8,0,0,0"/>
+        </StackPanel>
+        <WrapPanel>
+          <Button Content="Set Balance" Margin="0,6,6,0" Padding="10,6" Click="SetBalance_Click"/>
+          <Button Content="+10M" Margin="0,6,6,0" Padding="10,6" Click="Plus10M_Click"/>
+          <Button Content="-10M" Margin="0,6,6,0" Padding="10,6" Click="Minus10M_Click"/>
+        </WrapPanel>
+      </StackPanel>
+      <Border Grid.Column="1" Background="#151825" CornerRadius="8">
+        <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center"
+                   Foreground="#8FA0C2" FontSize="16"
+                   Text="Attach to FM23, then use Quick Actions to test memory writes. (Offsets are placeholders)."/>
+      </Border>
+    </Grid>
+    <DockPanel Grid.Row="2" Margin="8">
+      <TextBlock Text="Build v0.1 • DEV ONLY • Use at your own risk" Foreground="#6E7A99"/>
+    </DockPanel>
+  </Grid>
+</Window>
